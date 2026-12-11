@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolsa de Aposta Bot - Dashboard Ao Vivo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Top Bar Header -->
+        <header class="top-header">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <div>
+                    <h1>BOLSA DE APOSTA <span class="badge-pro">PRO BOT</span></h1>
+                    <p class="subtitle"><i class="fa-solid fa-circle status-dot"></i> Sessão Ativa | Conectado a bolsadeaposta.bet.br</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Card de Saldo da Conta -->
+                <div class="balance-card" id="balanceCard">
+                    <div class="balance-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="balance-info">
+                        <span class="balance-label">Saldo em Conta</span>
+                        <span class="balance-amount" id="userBalance">R$ 150,00</span>
+                    </div>
+                    <button class="refresh-btn" onclick="fetchData()" title="Atualizar Saldo e Jogos"><i class="fa-solid fa-rotate-right"></i></button>
+                </div>
+
+                <!-- Toggle de Automação de Apostas -->
+                <div class="automation-toggle">
+                    <span class="toggle-label"><i class="fa-solid fa-robot"></i> Robô Automático:</span>
+                    <label class="switch">
+                        <input type="checkbox" id="autoTradeSwitch" checked onchange="toggleAutoTrade()">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="status-tag active" id="autoStatusTag">LIGADO</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra de Regras das 3 Estratégias -->
+        <section class="strategies-banner">
+            <div class="section-title"><i class="fa-solid fa-sliders"></i> Estratégias de Aposta Ativas (Stake Fixa: R$ 5,00)</div>
+            <div class="strategies-grid">
+                <div class="strategy-card soccer">
+                    <div class="strat-header"><i class="fa-solid fa-futbol"></i> Futebol</div>
+                    <div class="strat-rule">Vantagem <strong>>= 2 gols</strong></div>
+                    <div class="strat-sub">Tempo de jogo <strong>>= 65 min</strong></div>
+                    <span class="stake-badge">Aposta: R$ 5,00</span>
+                </div>
+
+                <div class="strategy-card basketball">
+                    <div class="strat-header"><i class="fa-solid fa-basketball"></i> Basquete</div>
+                    <div class="strat-rule">Vantagem <strong>>= 15 pontos</strong></div>
+                    <div class="strat-sub">Pontuação total <strong>>= 50 pts</strong></div>
+                    <span class="stake-badge">Aposta: R$ 5,00</span>
+                </div>
+
+                <div class="strategy-card tennis">
+                    <div class="strat-header"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Tênis</div>
+                    <div class="strat-rule">Vencendo por <strong>1-0 em sets</strong></div>
+                    <div class="strat-sub">Vantagem <strong>>= 2 games (2º Set)</strong></div>
+                    <span class="stake-badge">Aposta: R$ 5,00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegação por Abas de Esportes -->
+        <main class="main-content">
+            <div class="tabs-container">
+                <div class="sports-tabs">
+                    <button class="tab-btn active" data-tab="all" onclick="filterTab('all')">
+                        <i class="fa-solid fa-globe"></i> Todos os Jogos <span class="tab-count" id="countAll">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="futebol" onclick="filterTab('futebol')">
+                        <i class="fa-solid fa-futbol"></i> Futebol <span class="tab-count" id="countFutebol">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="basquete" onclick="filterTab('basquete')">
+                        <i class="fa-solid fa-basketball"></i> Basquete <span class="tab-count" id="countBasquete">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="tenis" onclick="filterTab('tenis')">
+                        <i class="fa-solid fa-table-tennis-paddle-ball"></i> Tênis <span class="tab-count" id="countTenis">0</span>
+                    </button>
+                    <button class="tab-btn highlight" data-tab="signals" onclick="filterTab('signals')">
+                        <i class="fa-solid fa-bolt"></i> Sinais Disparados <span class="tab-count alert" id="countSignals">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Cards de Partidas -->
+            <div class="events-grid" id="eventsGrid">
+                <!-- Inserido dinamicamente via JS -->
+            </div>
+        </main>
+
+        <!-- Console de Logs e Notificações Telegram -->
+        <footer class="console-footer">
+            <div class="console-header">
+                <span><i class="fa-solid fa-terminal"></i> Console de Execução & Telegram Bot</span>
+                <span class="chat-id-badge" id="chatIdBadge"><i class="fa-paper-plane"></i> Telegram</span>
+            </div>
+            <div class="console-body" id="consoleLogs">
+                <p class="log-item system">[SISTEMA] Dashboard inicializado e conectado à API do Robô Bolsa de Aposta.</p>
+                <p class="log-item success">[TELEGRAM] Verificando vínculo de notificações do Telegram...</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

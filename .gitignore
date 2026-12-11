@@ -1,0 +1,33 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+service-account*.json
+
+# Sessão e dados locais
+state.json
+*.db
+data/
+logs/
+
+# Screenshots de debug (podem conter dados da conta)
+*.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Node (se houver)
+node_modules/
+
+# IDEs
+.idea/
+.vscode/
